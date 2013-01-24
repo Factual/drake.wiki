@@ -1,3 +1,5 @@
+Drake provides HDFS support by allowing you to specify inputs and outputs like `hdfs://my/big_file.txt`.
+
 Drake's default build includes a standard hadoop-core client library as a dependency. If you are going to use HDFS and your cluster runs a substantially different version of Hadoop, such as a Cloudera release, you may need to modify your Drake build to use the corresponding Hadoop client library jar.
 
 See `project.clj` in the project root for details.

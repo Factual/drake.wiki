@@ -1,1 +1,12 @@
-Welcome to the drake wiki!
+[Tutorial](wiki/Tutorial)
+
+[Full Specification and User Manual](https://docs.google.com/document/d/1bF-OKNLIG10v_lMes_m4yyaJtAaJKtdK0Jizvi_MNsg/edit)
+
+[Recipe: Use a Ruby script as a Drake step](wiki/Recipe:-Use-a-Ruby-script-as-a-Drake-step)
+
+[c4: Clojure protocols for Drake](wiki/c4:-Clojure-protocols-for-Drake)
+
+<a href="http://www.youtube.com/watch?v=BUgxmvpuKAs">Artem's screencast</a><br>
+<a href="http://www.youtube.com/watch?v=BUgxmvpuKAs">
+  <img src="https://lh6.googleusercontent.com/-wOmqvTkHHk0/UQBnQaVcXJI/AAAAAAAAAC4/apFtmcPXCPQ/s800/Screen%2520Shot%25202013-01-23%2520at%25202.41.43%2520PM.png" width="320" height="195"/>
+</a>

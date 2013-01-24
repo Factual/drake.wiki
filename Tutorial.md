@@ -35,7 +35,7 @@ count.txt <- out.csv
   wc $INPUT > $OUTPUT 
 ```
 
-This step depends on `out.csv` (that is, it uses `out.csv` as its input file), and produces `count.txt`. Because of the dependence on `out.csv`, Drake will by default make sure `out.csv` is up-to-date. This means Drake will run the step(s) required to create `out.csv` if necessary. (This behaviour is a tenant of basic dependency management that we've come to know and love through tools like Make.)
+This step depends on `out.csv` (that is, it uses `out.csv` as its input file), and produces `count.txt`. Because of the dependence on `out.csv`, Drake will by default make sure `out.csv` is up-to-date. This means Drake will run the step(s) required to create `out.csv` if necessary. (This behaviour is a tenet of basic dependency management that we've come to know and love through tools like Make.)
 
 Drake's command line interface allows us to specify which step we want to start with, and other various target selection options. By default, however, Drake will attempt to run all the steps in your workflow. 
 

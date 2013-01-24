@@ -1,5 +1,7 @@
 Drake's default build includes a standard hadoop-core client library as a dependency. If you are going to use HDFS and your cluster runs a substantially different version of Hadoop, such as a Cloudera release, you may need to modify your Drake build to use the corresponding Hadoop client library jar.
 
+See 'project.clj' for details.
+
 If you try running Drake with HDFS and your Drake build does not include a Hadoop client that is compatible with your cluster, you may see something like this:
 
 ```

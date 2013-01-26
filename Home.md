@@ -6,6 +6,8 @@
 
 [c4: Clojure protocols for Drake](wiki/c4:-Clojure-protocols-for-Drake)
 
+[Faster startup time](https://github.com/Factual/drake/wiki/Faster-startup:-Drake-with-Drip)
+
 [HDFS Compatibility](wiki/HDFS-Compatibility)
 
 <a href="http://www.youtube.com/watch?v=BUgxmvpuKAs">Artem's screencast</a><br>

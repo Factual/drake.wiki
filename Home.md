@@ -6,7 +6,7 @@
 
 [c4: Clojure protocols for Drake](wiki/c4:-Clojure-protocols-for-Drake)
 
-[Faster startup time](https://github.com/Factual/drake/wiki/Faster-startup:-Drake-with-Drip)
+[Faster startup time with Drip](https://github.com/Factual/drake/wiki/Faster-startup:-Drake-with-Drip)
 
 [HDFS Compatibility](wiki/HDFS-Compatibility)
 

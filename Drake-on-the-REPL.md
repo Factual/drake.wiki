@@ -1,8 +1,6 @@
 You can use Drake from your Clojure REPL, via `drake.core/run-workflow`. This will run Drake in auto mode, meaning there won't be an interactive user confirmation before running steps. Usage:
 
-```
-(workflow targetv & opts)
-```
+**`(workflow targetv & opts)`**
 
 Examples:
 

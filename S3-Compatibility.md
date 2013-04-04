@@ -9,10 +9,8 @@ secret_key=[YOUR_SECRET]
 ```
 
 Example drake run:
-`
+```bash
 drake --aws-credentials aws.properties --workflow my-s3-test.d
-`
+```
 
-Normalized file names for s3 objects need to look like...
-`s3://bucket/path/to/object`
-...for compatibility for tools like s3cmd. 
+For compatibility with tools like s3cmd, file names for s3 objects need to look like `s3://bucket/path/to/object`

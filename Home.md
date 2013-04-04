@@ -10,6 +10,8 @@
 
 [HDFS Compatibility](wiki/HDFS-Compatibility)
 
+[S3 Compatibility](wiki/S3-Compatibility)
+
 [Drake on the REPL](wiki/Drake-on-the-REPL)
 
 <a href="http://www.youtube.com/watch?v=BUgxmvpuKAs">Artem's screencast</a><br>

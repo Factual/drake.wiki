@@ -12,6 +12,8 @@
 
 [S3 Compatibility](wiki/S3-Compatibility)
 
+[Example R protocol use with RHadoop](wiki/Example-R-protocol-use-with-RHadoop)
+
 [Drake on the REPL](wiki/Drake-on-the-REPL)
 
 <a href="http://www.youtube.com/watch?v=BUgxmvpuKAs">Artem's screencast</a><br>

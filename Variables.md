@@ -1,0 +1,1 @@
+This page will detail the use of variables with your Drake workflow.

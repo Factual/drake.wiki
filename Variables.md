@@ -46,25 +46,25 @@ There are two ways to pass variables to a Drake workflow:
 
 ### Way #1: Define environment variables before running the workflow
 
-When Drake runs a workflow, it will pull in variable values from the environment. So if you've defined the environment variable `MYVAR`, for example like this...
+When Drake runs a workflow, it will pull in variable values from the environment. So if you've defined the environment variable `PROFILE` like this...
 
 ```bash
-export MYVAR=my_value
+export PROFILE=profile_A
 ```
 
-... your workflow can refer to that variable as $[MYVAR].
+... your workflow can refer to that variable as $[PROFILE].
 
 ### Way #2: Set variables via the `--vars` command line option
 
 You can set variables when you run drake on the command line by using the `--vars` switch, then supplying a comma delimited list of variable names and values separated by =. For example:
 
 ```bash
-drake --vars MYVAR=my-value,ANOTHERVAR=aValue -w mywork.Drakefile
+drake --vars PROFILE=profile_A,MYVAR=my-value,ANOTHERVAR=aValue -w mywork.Drakefile
 ```
 
-This way takes precedence over any variables set up in the shell environment.
+This approach takes precedence over any variables set up in the shell environment.
 
-Note that this approach is severely limited by syntax considerations. Your variable values cannot contain syntax that would confuse the the command line, such as spaces or = symbols.
+Be warned that this approach is severely limited by syntax considerations. Your variable values cannot contain syntax that would confuse the the command line, such as spaces or = symbols.
 
 ## Using the $ syntax in shell commands
 

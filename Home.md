@@ -2,6 +2,8 @@
 
 [Full Specification and User Manual](https://docs.google.com/document/d/1bF-OKNLIG10v_lMes_m4yyaJtAaJKtdK0Jizvi_MNsg/edit)
 
+[Variables in your workflow](wiki/Variables)
+
 [Recipe: Use a Ruby script as a Drake step](wiki/Recipe:-Use-a-Ruby-script-as-a-Drake-step)
 
 [c4: Clojure protocols for Drake](wiki/c4:-Clojure-protocols-for-Drake)

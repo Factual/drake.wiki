@@ -61,12 +61,12 @@ export PROFILE=profile_A
 You can set variables when you run drake on the command line by using the `--vars` switch, then supplying a comma delimited list of variable names and values separated by =. For example:
 
 ```bash
-drake --vars PROFILE=profile_A,MYVAR=my-value,ANOTHERVAR=aValue -w mywork.Drakefile
+drake --vars "PROFILE=profile_A,MYVAR=my-value,ANOTHERVAR=aValue" -w mywork.Drakefile
 ```
 
 This approach takes precedence over any variables set up in the shell environment, but is superseded by any variable definitions within the workflow itself.
 
-This approach is severely limited by syntax considerations. Your variable values cannot contain syntax that would confuse the command line, such as spaces or = symbols.
+This approach is severely limited by syntax considerations. Your variable values cannot contain syntax that would confuse the command line, such as an `=` symbol.
 
 ## Using the $ syntax in shell commands
 

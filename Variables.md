@@ -2,7 +2,7 @@
 
 Drake lets you define and use variables throughout your workflow.
 
-Here's a simple example of defining, then using, a variable in a simple workflow:
+Here's a simple example of defining and then using a variable:
 
 ```
 MYVAR=some_value
@@ -21,7 +21,7 @@ MYVAR:=some_value
 
 The `:=` operator tells Drake to only set the value of MYVAR to some_value if MYVAR is not already defined. (We'll talk later about ways to define variables outside of the workflow.)
 
-Here's another example, this time setting up a kind of profiles concept for our workflow:
+Here's another example, demonstrating a simple profiles concept:
 
 ```
 PROFILE:=default_profile
@@ -40,19 +40,21 @@ INFILE=in.json
 MYVAR=some_other_value
 ```
 
+This approach is handy when you have a set of variables in your workflow that need to change based on well known scenarios. You can organize each scenario into a set of profiles. Then you can simply specify the appropriate profile before you run the workflow. (See below for details on specifying variables outside the worklow.)
+
 ## Defining variables outside the workflow
 
 There are two ways to pass variables to a Drake workflow:
 
 ### Way #1: Define environment variables before running the workflow
 
-When Drake runs a workflow, it will pull in variable values from the environment. So if you've defined the environment variable `PROFILE` like this...
+When Drake runs a workflow, it will pull in variable values from the environment. For example, if you've defined the environment variable `PROFILE` like this...
 
 ```bash
 export PROFILE=profile_A
 ```
 
-... your workflow can refer to that variable as $[PROFILE].
+... your workflow can refer to that variable as $[PROFILE]. You just need to be sure you've done the export before you run your workflow.
 
 ### Way #2: Set variables via the `--vars` command line option
 
@@ -62,9 +64,9 @@ You can set variables when you run drake on the command line by using the `--var
 drake --vars PROFILE=profile_A,MYVAR=my-value,ANOTHERVAR=aValue -w mywork.Drakefile
 ```
 
-This approach takes precedence over any variables set up in the shell environment.
+This approach takes precedence over any variables set up in the shell environment, but is superseded by any variable definitions within the workflow itself.
 
-Be warned that this approach is severely limited by syntax considerations. Your variable values cannot contain syntax that would confuse the the command line, such as spaces or = symbols.
+This approach is severely limited by syntax considerations. Your variable values cannot contain syntax that would confuse the command line, such as spaces or = symbols.
 
 ## Using the $ syntax in shell commands
 
@@ -77,13 +79,38 @@ out.txt <- in.txt
   echo $MYVAR
 ```
 
-Note that a big difference here is that Drake is not doing the substituting. Drake is only prepping the shell environment with MYVAR. When the echo statement runs, it literally runs on the shell as `echo $MYVAR`, and it's the shell that does the substitution.
+A big difference here is that Drake is not doing the substituting. Drake is only prepping the shell environment with MYVAR. When the echo statement runs, it literally runs on the shell as `echo $MYVAR`, and it's the shell that does the substitution.
 
 ## Requiring variables to be defined
 
 If Drake encounters a variable reference such as `$[MYVAR]` in the workflow, that variable must be defined by that point in the workflow or else Drake will error out with a message telling you that MYVAR is not defined.
 
-Note that Drake does not provide any checking for variables you refer to in your shell commands using the `$` syntax. If you refer to a variable in such a way and it is not defined when the workflow runs, the behaviour depends on shell.
+Drake does not provide any checking for variables you refer to in your shell commands using the `$` syntax. If you refer to a variable in such a way and it is not defined when the workflow runs, the behaviour depends on shell.
+
+If you want to make a variable definition optional for the user, it's handy to use the `:=` operator to conditionally define the variable early in the workflow, setting it to the preferred default. This way, the user can override the default only if they need to.
+
+## Precedence and order
+
+Variable definition precedence, in ascending order:
+
+1. environment
+2. --vars
+3. inline with the workflow
+
+Variables can be re-defined in the workflow. For example:
+
+```
+;; some steps. MYVAR will be loaded from the environment, or
+;; the --vars option, or undefined
+
+MYVAR=value1
+
+;; some more steps; MYVAR will be value1
+
+MYVAR=value2
+
+;; some more steps; MYVAR will be value2 ...
+```
 
 ## Further reading
 

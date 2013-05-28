@@ -81,6 +81,25 @@ out.txt <- in.txt
 
 A big difference here is that Drake is not doing the substituting. Drake is only prepping the shell environment with MYVAR. When the echo statement runs, it literally runs on the shell as `echo $MYVAR`, and it's the shell that does the substitution.
 
+## Invoke a step via a variable name
+
+You can invoke a step in your workflow with a pre-assigned variable as the step's output. For example, let's say you have the following Drakefile:
+
+```
+my_data="hdfs:/path/to/data"
+
+$[my_data] <-
+     echo "some output" > $OUTPUT
+```
+
+If you then want to run the step with output to `hdfs:/path/to/data`, you can run...
+
+```bash
+drake $my_data
+```
+
+... which will figure out the step you want to run by evaluating the variable inside of the Drakefile.
+
 ## Requiring variables to be defined
 
 If Drake encounters a variable reference such as `$[MYVAR]` in the workflow, that variable must be defined by that point in the workflow or else Drake will error out with a message telling you that MYVAR is not defined.

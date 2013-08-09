@@ -14,10 +14,10 @@ Example `plugins.edn` file contents:
 
 ```clojure
 {:plugins [[dirtyvagabond/drake-echostep "0.1.0"]
-           [dirtyvagabond/drake-honeyql "0.0.2"]]}
+           [dirtyvagabond/drake-honeyql "0.0.3"]]}
 ```
 
-By default, Drake will look for the specified plugins in Maven Central and clojars.org. See the **Setting Repos** section below if you need to work with repositories other than these. 
+By default, Drake will look for the specified plugins in Maven Central and clojars.org. See the **Setting Repos** section below if you need to use plugins from repositories other than the defaults. 
 
 ## Creating Plugins
 
@@ -49,8 +49,30 @@ To share your plugin with the world, publish it to a public Maven repository. A 
 
 ### Your protocol function
 
-TODO
+Your protocol function must take exactly one argument -- the step data. Drake will pass this to your function when your protocol is invoked by a worklow. The step data will be a typical Clojure hash-map with all the step's data as entries.
+
+Here's an illustrative function, taken from the [`echostep` protocol implementation](https://github.com/dirtyvagabond/drake-echostep/blob/master/src/drake/echostep.clj):
+
+```clojure
+(defn echostep
+  "Formats the step hash-map and spits it to the step's output file."
+  [step]
+  (let [outfile     (first (:outputs step))
+        pretty-step (with-out-str (clojure.pprint/pprint step))]
+    (spit outfile pretty-step)))
+```
+
+See TODO for more details about the contents of the step hash-map.
 
 ## Setting Repos
 
-TODO
+If you wish to use plugins from repositories other than the deafults, you can specify additional repos in your `plugins.edn` file. E.g.:
+
+```clojure
+{:repositories {"jboss" "https://repository.jboss.org/nexus/content/repositories/thirdparty-uploads"]
+                "mycorp" "http://mycorp.com/nexus/content/groups/public"}
+ :plugins [[dirtyvagabond/drake-echostep "0.1.0"]
+           [dirtyvagabond/drake-honeyql "0.0.3"]]}
+```
+
+These will be merged in with the defaults.

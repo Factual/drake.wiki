@@ -28,7 +28,11 @@ To create a plugin you create and publish a Clojure project that provides the im
 * In that function take one argument -- the step's data
 * In that function, do whatever you want your protocol to do
 
+### Illustrative example
+
 As an illustrative example of a simple plugin, take a look at [drake-echostep](https://github.com/dirtyvagabond/drake-echostep).
+
+### Community guidelines
 
 It's suggested, but not required, that you name your Drake plugin project like `drake-[PROTOCOL_NAME]`, e.g. `drake-myprotocol`.
 
@@ -39,9 +43,11 @@ It's strongly suggested, but not required, that you use a unique group name, tie
  ...)
 ```
 
+### Share your plugin
+
 To share your plugin with the world, publish it to a public Maven repository. A common and easy approach is to use `lein push`. But you can also publish your plugin to a private internal repo if you want to share it with workmates but not the whole wide world. Or you could use something like `lein install` to publish the plugin only for your local development environment.
 
-## Your protocol function
+### Your protocol function
 
 TODO
 

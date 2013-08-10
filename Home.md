@@ -4,6 +4,8 @@
 
 [Variables in your workflow](wiki/Variables)
 
+[Plugins](https://github.com/Factual/drake/wiki/Plugins)
+
 [Recipe: Use a Ruby script as a Drake step](wiki/Recipe:-Use-a-Ruby-script-as-a-Drake-step)
 
 [c4: Clojure protocols for Drake](wiki/c4:-Clojure-protocols-for-Drake)

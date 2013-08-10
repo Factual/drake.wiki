@@ -4,6 +4,13 @@ Plugins allow anyone to create and use custom protocols in Drake. A plugin provi
 
 The protocol implementation provided by the plugin has full access to all step data. Therefore it can do just about anything it needs to do to fulfill its requirements. Presumably this will revolve around processing the step's input(s) to produce some output(s), doing something cool along the way.
 
+## Known Plugins
+
+If you've created a plugin for Drake, please add it here!
+
+* [drake-echostep](https://github.com/dirtyvagabond/drake-echostep) Illustrative example of a simple Drake plugin
+* [drake-honeyql](https://github.com/dirtyvagabond/drake-honeyql) Supports [HoneyQL](https://github.com/dirtyvagabond/honey-ql) statements to get data from [Factual](http://www.factual.com)
+
 ## Using Plugins
 
 To use a plugin that someone else has published, specify it in your `plugins.edn` file, located in the same directory as your Drakefile. (Create it if you don't already have one.)

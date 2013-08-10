@@ -31,28 +31,9 @@ By default, Drake will look for the specified plugins in Maven Central and cloja
 To create a plugin you create and publish a Clojure project that provides the implementation for your protocol. Your project must follow these conventions:
 
 * Define a namespace called `drake.[PROTOCOL_NAME]`, e.g. `drake.myprotocol`
-* In that namespace define a function called [PROTOCOL_NAME], e.g. `myprotocol`
-* In that function take one argument -- the step's data
-* In that function, do whatever you want your protocol to do
-
-### Illustrative example
-
-As an illustrative example of a simple plugin, take a look at [drake-echostep](https://github.com/dirtyvagabond/drake-echostep).
-
-### Community guidelines
-
-It's suggested, but not required, that you name your Drake plugin project like `drake-[PROTOCOL_NAME]`, e.g. `drake-myprotocol`.
-
-It's strongly suggested, but not required, that you use a unique group name, tied to you, when you publish your plugin to a public repo. E.g., your project.clj might be:
-
-```clojure
-(defproject mycompany/drake-myprotocol "0.0.2"
- ...)
-```
-
-### Share your plugin
-
-To share your plugin with the world, publish it to a public Maven repository. A common and easy approach is to use `lein push`. But you can also publish your plugin to a private internal repo if you want to share it with workmates but not the whole wide world. Or you could use something like `lein install` to publish the plugin only for your local development environment.
+* In that namespace define a function called [PROTOCOL_NAME], e.g. `myprotocol`. This is your protocol function.
+* In your protocol function take one argument -- the step's data
+* In your protocol function, do whatever you want your protocol to do!
 
 ### Your protocol function
 
@@ -71,6 +52,25 @@ Here's an illustrative function, taken from the [`echostep` protocol implementat
 
 See TODO for more details about the contents of the step hash-map.
 
+### Share your plugin
+
+To share your plugin with the world, publish it to a public Maven repository. A common and easy approach is to use `lein push`. But you can also publish your plugin to a private internal repo if you want to share it with workmates but not the whole wide world. Or you could use something like `lein install` to publish the plugin only for your local development environment.
+
+### Community guidelines
+
+It's suggested, but not required, that you name your Drake plugin project like `drake-[PROTOCOL_NAME]`, e.g. `drake-myprotocol`.
+
+It's strongly suggested, but not required, that you use a unique group name, tied to you, when you publish your plugin to a public repo. E.g., your project.clj might be:
+
+```clojure
+(defproject mycompany/drake-myprotocol "0.0.2"
+ ...)
+```
+
+### Illustrative example
+
+As an illustrative example of a simple plugin, take a look at [drake-echostep](https://github.com/dirtyvagabond/drake-echostep).
+
 ## Setting Repos
 
 If you wish to use plugins from repositories other than the deafults, you can specify additional repos in your `plugins.edn` file. E.g.:
@@ -78,8 +78,8 @@ If you wish to use plugins from repositories other than the deafults, you can sp
 ```clojure
 {:repositories {"jboss" "https://repository.jboss.org/nexus/content/repositories/thirdparty-uploads"]
                 "mycorp" "http://mycorp.com/nexus/content/groups/public"}
- :plugins [[dirtyvagabond/drake-echostep "0.1.0"]
+ :plugins [[mycorp/myprotocol "1.2.3"]
            [dirtyvagabond/drake-honeyql "0.0.3"]]}
 ```
 
-These will be merged in with the defaults.
+These repos will be merged in with the defaults before trying to resolve dependencies.

@@ -24,8 +24,20 @@ Example `plugins.edn` file contents:
            [dirtyvagabond/drake-honeyql "0.0.3"]]}
 ```
 
-By default, Drake will look for the specified plugins in Maven Central and clojars.org. See the **Setting Repos** section below if you need to use plugins from repositories other than the defaults. 
+By default, Drake will look for the specified plugins in Maven Central and clojars.org.
 
+### Setting Repos
+
+If you wish to use plugins from repositories other than the deafults, you can specify additional repos in your `plugins.edn` file. E.g.:
+
+```clojure
+{:repositories {"jboss" "https://repository.jboss.org/nexus/content/repositories/thirdparty-uploads"]
+                "mycorp" "http://mycorp.com/nexus/content/groups/public"}
+ :plugins [[mycorp/myprotocol "1.2.3"]
+           [dirtyvagabond/drake-honeyql "0.0.3"]]}
+```
+
+These repos will be merged in with the defaults before trying to resolve dependencies.
 ## Creating Plugins
 
 To create a plugin you create and publish a Clojure project that provides the implementation for your protocol. Your project must follow these conventions:
@@ -70,16 +82,3 @@ It's strongly suggested, but not required, that you use a unique group name, tie
 ### Illustrative example
 
 As an illustrative example of a simple plugin, take a look at [drake-echostep](https://github.com/dirtyvagabond/drake-echostep).
-
-## Setting Repos
-
-If you wish to use plugins from repositories other than the deafults, you can specify additional repos in your `plugins.edn` file. E.g.:
-
-```clojure
-{:repositories {"jboss" "https://repository.jboss.org/nexus/content/repositories/thirdparty-uploads"]
-                "mycorp" "http://mycorp.com/nexus/content/groups/public"}
- :plugins [[mycorp/myprotocol "1.2.3"]
-           [dirtyvagabond/drake-honeyql "0.0.3"]]}
-```
-
-These repos will be merged in with the defaults before trying to resolve dependencies.

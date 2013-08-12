@@ -38,6 +38,15 @@ If you wish to use plugins from repositories other than the deafults, you can sp
 ```
 
 These repos will be merged in with the defaults before trying to resolve dependencies.
+
+### Using different plugin configuration files
+
+You can optionally specify the plugin configuration file you want to use for a particular Drake workflow using the --plugins option. For example:
+
+`bash
+drake --plugins /my/plugin/conf/my-favorite-plugins.edn
+`
+
 ## Creating Plugins
 
 To create a plugin you create and publish a Clojure project that provides the implementation for your protocol. Your project must follow these conventions:

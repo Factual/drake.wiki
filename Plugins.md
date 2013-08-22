@@ -31,7 +31,7 @@ By default, Drake will look for the specified plugins in Maven Central and cloja
 If you wish to use plugins from repositories other than the deafults, you can specify additional repos in your `plugins.edn` file. E.g.:
 
 ```clojure
-{:repositories {"jboss" "https://repository.jboss.org/nexus/content/repositories/thirdparty-uploads"]
+{:repositories {"jboss" "https://repository.jboss.org/nexus/content/repositories/thirdparty-uploads"
                 "mycorp" "http://mycorp.com/nexus/content/groups/public"}
  :plugins [[mycorp/myprotocol "1.2.3"]
            [dirtyvagabond/drake-honeyql "0.0.3"]]}

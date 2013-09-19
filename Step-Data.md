@@ -10,11 +10,11 @@ This documents some of the more useful entries you'll find in the step data. It 
 
 **opts**: A hash-map of the specified options of the step. Will always include an entry for `:protocol`, the step's protocol
 
-** vars**: A hash-map representing the environment variables under which the step is running. 
+**vars**: A hash-map representing the environment variables under which the step is running. 
 
 ## Example step data hash-map
 
-Below is a real-world example from running an echostep. (Except I've removed some of the more tedious entries from the :vars map):
+Below is a real-world example from running an [echostep](https://github.com/dirtyvagabond/drake-echostep). (Except I've removed some of the more tedious entries from the :vars map):
 
 ```clojure
 {:children #{},

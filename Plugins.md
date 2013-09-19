@@ -90,7 +90,9 @@ Most step protocol require commands, but yours doesn't have to if you don't want
 it to.
 
 **run**: Takes a hash-map representing the workflow step and is expected to
-implement the step. See TODO for more details about the contents of the step hash-map.
+implement the step. See
+[the Step Data wiki page](https://github.com/Factual/drake/wiki/Step-Data) for
+more details about the contents of the step hash-map.
 
 Drake will use your Protocol implementation when it encounters workflow steps that
 refer to it. E.g.:

@@ -14,7 +14,17 @@ This documents some of the more useful entries you'll find in the step data. It 
 
 ## Example step data hash-map
 
-Below is a real-world example from running an [echostep](https://github.com/dirtyvagabond/drake-echostep). (Except I've removed some of the more tedious entries from the :vars map):
+Below is a real-world example from running using the [echostep plugin](https://github.com/dirtyvagabond/drake-echostep). 
+
+Here's the step:
+```
+echostep.out <- in.txt [echostep +myopt]
+  A command
+  another command
+  last command
+```
+
+And here's the resulting contents of echostep.out (except I've removed some of the more tedious entries from the :vars map):
 
 ```clojure
 {:children #{},

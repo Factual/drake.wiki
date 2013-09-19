@@ -1,8 +1,15 @@
 Drake supports plugins as of version 0.1.4.
 
-Plugins allow anyone to create and use custom protocols in Drake. A plugin provides custom behaviour for a new protocol, associated with a protocol name. The protocol name is chosen by the plugin's creator.
+Plugins allow the extension of Drake's step protocols and filesystem implementations.
 
-The protocol implementation provided by the plugin has full access to all step data. Therefore it can do just about anything it needs to do to fulfill its requirements. Presumably this will revolve around processing the step's input(s) to produce some output(s), doing something cool along the way.
+A Drake plugin is a Clojure project that provides a custom implementation of a step
+Protocol, and/or a custom implementation of a Drake FileSystem.
+
+The step Protocol implementation defines how a custom step protocol should run
+when called from a Drake workflow.
+
+The FileSystem implementation defines how Drake should interact with an
+external FileSystem.
 
 ## Known Plugins
 
@@ -13,9 +20,12 @@ If you've created a plugin for Drake, please add it here!
 
 ## Using Plugins
 
-To use a plugin that someone else has published, specify it in your `plugins.edn` file, located in the same directory as your Drakefile. (Create it if you don't already have one.)
+To use a plugin that someone else has published, specify it in your `plugins.edn`
+file, located in the same directory as your Drakefile. (Create it if you don't
+already have one.)
 
-The `plugins.edn` file contains a hash-map of plugin configuration. The `:plugins` entry specifies an array of Maven repository coordinates for published Drake plugins.
+The `plugins.edn` file contains a hash-map of plugin configuration. The `:plugins`
+entry specifies an array of Maven repository coordinates for published Drake plugins.
 
 Example `plugins.edn` file contents:
 
@@ -24,11 +34,13 @@ Example `plugins.edn` file contents:
            [dirtyvagabond/drake-honeyql "0.0.3"]]}
 ```
 
-By default, Drake will look for the specified plugins in Maven Central and clojars.org.
+By default, Drake will look for the specified plugins in Maven Central and
+clojars.org.
 
 ### Setting Repos
 
-If you wish to use plugins from repositories other than the deafults, you can specify additional repos in your `plugins.edn` file. E.g.:
+If you wish to use plugins from repositories other than the deafults, you can
+specify additional repos in your `plugins.edn` file. E.g.:
 
 ```clojure
 {:repositories {"jboss" "https://repository.jboss.org/nexus/content/repositories/thirdparty-uploads"
@@ -37,11 +49,13 @@ If you wish to use plugins from repositories other than the deafults, you can sp
            [dirtyvagabond/drake-honeyql "0.0.3"]]}
 ```
 
-These repos will be merged in with the defaults before trying to resolve dependencies.
+These repos will be merged in with the defaults before trying to resolve
+dependencies.
 
 ### Using different plugin configuration files
 
-You can optionally specify the plugin configuration file you want to use for a particular Drake workflow using the --plugins option. For example:
+You can optionally specify the plugin configuration file you want to use for a
+particular Drake workflow using the `--plugins` option. For example:
 
 `bash
 drake --plugins /my/plugin/conf/my-favorite-plugins.edn
@@ -49,45 +63,92 @@ drake --plugins /my/plugin/conf/my-favorite-plugins.edn
 
 ## Creating Plugins
 
-To create a plugin you create and publish a Clojure project that provides the implementation for your protocol. Your project must follow these conventions:
+To create a plugin you create and publish a Clojure project that provides an
+implementation for a step Protocol and/or an implementation for a FileSystem.
 
-* Define a namespace called `drake.[PROTOCOL_NAME]`, e.g. `drake.myprotocol`
-* In that namespace define a function called [PROTOCOL_NAME], e.g. `myprotocol`. This is your protocol function.
-* In your protocol function take one argument -- the step's data
-* In your protocol function, do whatever you want your protocol to do!
+The step Protocol implementation defines how a custom step protocol should run
+when called from a Drake workflow.
 
-### Your protocol function
+The FileSystem implementation defines how Drake should interact with an
+external FileSystem.
 
-Your protocol function must take exactly one argument -- the step data. Drake will pass this to your function when your protocol is invoked by a worklow. The step data will be a typical Clojure hash-map with all the step's data as entries.
+### Creating a custom step Protocol
 
-Here's an illustrative function, taken from the [`echostep` protocol implementation](https://github.com/dirtyvagabond/drake-echostep/blob/master/src/drake/echostep.clj):
+To define a custom step Protocol:
 
-```clojure
-(defn echostep
-  "Formats the step hash-map and spits it to the step's output file."
-  [step]
-  (let [outfile     (first (:outputs step))
-        pretty-step (with-out-str (clojure.pprint/pprint step))]
-    (spit outfile pretty-step)))
+* Define a namespace called `drake.protocol.[PROTOCOL_NAME]`, e.g. `drake.protocol.myprotocol`
+* In that namespace define a zero argument function called [PROTOCOL_NAME], e.g. `myprotocol`. This is your protocol reification function.
+* Have your protocol reificiation function return a reified Protocol -- the implementation you want for your Drake step Protocol.
+
+The implementation returned by your reification function should provide a reified
+Protocol, as [defined in the drake-interface project](https://github.com/Factual/drake-interface/blob/master/src/drake_interface/core.clj).
+
+**cmds-required?**: Returns `true` if your step Protocol requires commands in
+the step. Drake will error out if it encounters a workflow step that calls a
+protocol where commands are required, but not provided in the step body.
+Most step protocol require commands, but yours doesn't have to if you don't want
+it to.
+
+**run**: Takes a hash-map representing the workflow step and is expected to
+implement the step. See TODO for more details about the contents of the step hash-map.
+
+Drake will use your Protocol implementation when it encounters workflow steps that
+refer to it. E.g.:
+
+```
+out.txt <- in.txt [myprotocol]
+  some commmands
+  go here
 ```
 
-See TODO for more details about the contents of the step hash-map.
+When Drake sees the above step, it will call the `run` function in your step
+Protocol implementation, passing it a hash-map of all the step data, including
+the commands in the body. Your `run` function should then do whatever cool thing
+it is you want your custom step Protocol to do!
+
+For an illustrative example of implementing a custom step Protocol, see
+[the echostep protocol](https://github.com/dirtyvagabond/drake-echostep/blob/master/src/drake/protocol/echostep.clj).
+
+### Creating a custom FileSystem
+
+To define a custom FileSystem:
+
+* Define a namespace called `drake.fs.[FILESYSTEM_NAME]`, e.g. `drake.fs.myfs`
+* In that namespace define a zero argument function called [FILESYSTEM_NAME], e.g. `myfs`. This is your FileSystem reification function.
+* Have your FileSystem reificiation function return a reified FileSystem -- the implementation you want for your FileSystem.
+
+The implementation returned by your reification function should provide a reified
+FileSystem, as [defined in the drake-interface project](https://github.com/Factual/drake-interface/blob/master/src/drake_interface/core.clj).
+
+Drake will use your FileSystem implementation when it encounters input or output
+names prefixed with [FILESYSTEM_NAME]. E.g.:
+
+```
+myfs:/out.txt <- in.txt [shell]
+  grep something $INPUT
+```
+
+In the above example, Drake will refer to your custom FileSystem implementation
+when resolving `myfs:/out.txt`.
+
+For an illustrative example of implementing a custom FileSystem, see
+[the mock example in the echostep project](https://github.com/dirtyvagabond/drake-echostep/blob/master/src/drake/fs/mock.clj).
 
 ### Share your plugin
 
-To share your plugin with the world, publish it to a public Maven repository. A common and easy approach is to use `lein push`. But you can also publish your plugin to a private internal repo if you want to share it with workmates but not the whole wide world. Or you could use something like `lein install` to publish the plugin only for your local development environment.
+To share your plugin with the world, publish it to a public Maven repository. A
+common and easy approach is to use `lein push`. But you can also publish your
+plugin to a private internal repo if you want to share it with workmates but not
+the whole wide world. Or you could use something like `lein install` to publish
+the plugin only for your local development environment.
 
-### Community guidelines
+### Illustrative example plugin projects
 
-It's suggested, but not required, that you name your Drake plugin project like `drake-[PROTOCOL_NAME]`, e.g. `drake-myprotocol`.
+For an illustrative example of a simple plugin, take a look at
+[drake-echostep](https://github.com/dirtyvagabond/drake-echostep).
+The echostep step protocol simply prints out all the step data to an output file,
+so it's a handy way to see a real world example of step data.
 
-It's strongly suggested, but not required, that you use a unique group name, tied to you, when you publish your plugin to a public repo. E.g., your project.clj might be:
-
-```clojure
-(defproject mycompany/drake-myprotocol "0.0.2"
- ...)
-```
-
-### Illustrative example
-
-As an illustrative example of a simple plugin, take a look at [drake-echostep](https://github.com/dirtyvagabond/drake-echostep).
+The [drake-honeyql](https://github.com/dirtyvagabond/drake-honeyql) plugin
+project provides a real-world example of integrating an old Java library with
+Drake in the form of a custom step protocol.

@@ -4,8 +4,6 @@
 
 [Variables in your workflow](wiki/Variables)
 
-[Plugins](https://github.com/Factual/drake/wiki/Plugins)
-
 [Recipe: Use a Ruby script as a Drake step](wiki/Recipe:-Use-a-Ruby-script-as-a-Drake-step)
 
 [c4: Clojure protocols for Drake](wiki/c4:-Clojure-protocols-for-Drake)
@@ -15,6 +13,10 @@
 [HDFS Compatibility](wiki/HDFS-Compatibility)
 
 [S3 Compatibility](wiki/S3-Compatibility)
+
+[Async Execution of Steps](wiki/Async-Execution-of-Steps)
+
+[Plugins](https://github.com/Factual/drake/wiki/Plugins)
 
 [Example R protocol use with RHadoop](wiki/Example-R-protocol-use-with-RHadoop)
 

@@ -9,4 +9,4 @@ drake --jobs 8 +...
 
 By default, --jobs is set to 1, meaning steps are run strictly serially.
 
-When --jobs is greater than 1, Drake will disable stdin redirection. This means that if any step attempts to read from stdin (i.e., prompts the command line user), TODO
+When --jobs is greater than 1, stdin redirection for a step will cause Drake to hang. Therefore you should avoid programming cli interation into any of your steps unless it's absolutely necessary and you know you won't be running async.

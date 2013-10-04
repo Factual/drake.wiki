@@ -144,7 +144,7 @@ plugin to a private internal repo if you want to share it with workmates but not
 the whole wide world. Or you could use something like `lein install` to publish
 the plugin only for your local development environment.
 
-### Illustrative example plugin projects
+### Examples
 
 For an illustrative example of a simple plugin, take a look at
 [drake-echostep](https://github.com/dirtyvagabond/drake-echostep).

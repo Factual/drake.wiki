@@ -78,7 +78,7 @@ Will,Lao,will
 Cool, now we have a Drake workflow and a simple input file on which to run the workflow. Let's run it!
 
 ```bash
-$ drake
+$ drake -w workflow.d
 ```
 Let's check the output:
 

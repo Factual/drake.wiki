@@ -26,22 +26,32 @@ out.csv <- in.csv [c4row]
     (format "%s %s" (row "FirstName") (row "LastName")))
 ```
 
-If this step had been run with an `in.csv` like...
+If this step had been run with an `in.csv` and `in.csv.header` like...
+in.csv
 
 ```
 Brandon,Yoshimoto
 Aaron,Crow
 Artem,Boytsov
 ```
-
+in.csv.header
+```
+FirstName
+LastName
+```
 ... the `out.csv` file would look like:
-
+out.csv
 ```
 Brandon,Yoshimoto,Brandon Yoshimoto
 Aaron,Crow,Aaron Crow
 Artem,Boytsov,Artem Boytsov
 ```
-
+out.csv.header
+```
+FirstName
+LastName
+FullName
+```
 # c4rows: Handle the sequence of input rows
 
 The **c4rows protocol** allows you to work with all rows from the input file as a sequence. Your code can refer to the predefined var rows to get the sequence, and your code is expected to return a sequence of rows you want written to the output file.

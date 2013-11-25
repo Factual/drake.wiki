@@ -45,7 +45,7 @@ But we're getting ahead of ourselves. Let's learn by doing...
 
 # Your very first workflow
 
-Drake is built to run data workflows. By default, it looks for your workflow file at `./Drakefile`. This is why Drake will complain that it can't find your workflow file, if you run it from somewhere that does not have a `workflow.d` file.
+Drake is built to run data workflows. By default, it looks for your workflow file at `./Drakefile`. This is why Drake will complain that it can't find your workflow file, if you run it from somewhere that does not have a `./Drakefile` file.
 
 Let's start with a fresh workflow, in a new directory:
 

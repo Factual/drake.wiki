@@ -27,8 +27,8 @@ out.csv <- in.csv [c4row]
 ```
 
 If this step had been run with an `in.csv` and `in.csv.header` like...
-in.csv
 
+in.csv
 ```
 Brandon,Yoshimoto
 Aaron,Crow
@@ -39,7 +39,8 @@ in.csv.header
 FirstName
 LastName
 ```
-... the `out.csv` file would look like:
+... the `out.csv` and `out.csv file would look like:
+
 out.csv
 ```
 Brandon,Yoshimoto,Brandon Yoshimoto

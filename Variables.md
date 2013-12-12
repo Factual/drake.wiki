@@ -75,8 +75,8 @@ Before running shell steps, Drake makes sure to load the shell environment with 
 ```
 MYVAR=some_value
 
-out.txt <- in.txt
-  echo $MYVAR
+out.txt <-
+  echo $MYVAR > $OUTPUT
 ```
 
 A big difference here is that Drake is not doing the substituting. Drake is only prepping the shell environment with MYVAR. When the echo statement runs, it literally runs on the shell as `echo $MYVAR`, and it's the shell that does the substitution.

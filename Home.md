@@ -26,3 +26,5 @@
 <a href="http://www.youtube.com/watch?v=BUgxmvpuKAs">
   <img src="https://lh6.googleusercontent.com/-wOmqvTkHHk0/UQBnQaVcXJI/AAAAAAAAAC4/apFtmcPXCPQ/s800/Screen%2520Shot%25202013-01-23%2520at%25202.41.43%2520PM.png" width="320" height="195"/>
 </a>
+
+[Stuff outside this repo](wiki/Stuff-outside-this-repo)

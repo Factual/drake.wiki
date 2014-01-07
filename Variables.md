@@ -66,7 +66,11 @@ drake --vars "PROFILE=profile_A,MYVAR=my-value,ANOTHERVAR=aValue" -w mywork.Drak
 
 This approach takes precedence over any variables set up in the shell environment, but is superseded by any variable definitions within the workflow itself.
 
-This approach is severely limited by syntax considerations. Your variable values cannot contain syntax that would confuse the command line, such as an `=` symbol.
+This approach is severely limited by syntax considerations. Your variable values cannot contain syntax that would confuse the command line, such as an `=` symbol.  Variable values with a comma in them must be within double quotes.  For example:
+
+```bash
+drake --vars "PROFILE=profile_A,MYVAR=\"my,value\",ANOTHERVAR=aValue" -w mywork.Drakefile
+```
 
 ## Using the $ syntax in shell commands
 

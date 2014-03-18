@@ -128,7 +128,7 @@ $[output_three] <- out1
 (run-workflow advanced-workflow)
 ```
 
-## Function Programming with Workflows
+## Functional Programming with Workflows
 
 clj-frontend really gets powerful when you write functions that take and return workflows and then use `reduce` to generate a workflow based on a collection.  Here is a simple example.
 

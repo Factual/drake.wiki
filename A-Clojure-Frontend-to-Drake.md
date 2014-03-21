@@ -64,9 +64,9 @@ Workflow Finished @ 16:35:58
 ```
 
 ## Practicalities
-The most straight forward way to actually use clj-frontend is to create a new project with `lein new` and add drake as a dependency using something similar to this Clojars coordinate `[factual/drake "0.1.5-SNAPSHOT"]`.  Be sure to check [Clojars](https://clojars.org/factual/drake) for the most current coordinate.  Then write your workflow in an appropriate namespace in a file in the `src` directory.  By default, the inputs and outputs of your workflow will then end up in the root directory of the leiningen project.
+The most straight forward way to actually use clj-frontend is to create a new project with `lein new` and add drake as a dependency to the project file using something similar to this Clojars coordinate `[factual/drake "0.1.5-SNAPSHOT"]`.  Be sure to check [Clojars](https://clojars.org/factual/drake) for the most current coordinate.  Then write your workflow in an appropriate namespace in a file in the `src` directory.  By default, the inputs and outputs of your workflow will then end up in the root directory of the leiningen project.  `drake/demos/clj-frontend` is a leiningen project demonstrating this approach.  `lein repl` inside `drake/demos/clj-frontend` will let you interact with the code examples from this page which can be found in the `clj-frontend.demo` namespace contained in `drake/demos/clj-frontend/src/clj_frontend/demo.clj`.
 
-Alternately you could avoid making a leiningen project by using [lein-exec](https://github.com/kumarshantanu/lein-exec) to create a stand alone clj script.  The downside to a stand alone lein-exec script is that lein-exec won't currently allow you to open a repl from the command line.  If however you open the script in emacs you can actually "cider-jack-in" to get a working repl even though the script is not part of a leiningen project and has no associated `project.clj`.  Using a lein-exec script with emacs to "jack-in" to a repl is my favorite option.
+Alternately you could avoid making a leiningen project by using [lein-exec](https://github.com/kumarshantanu/lein-exec) to create a stand alone clj script.  The downside to a stand alone lein-exec script is that lein-exec won't currently allow you to open a repl from the command line.  If however you open the script in emacs you can actually "cider-jack-in" to get a working repl even though the script is not part of a leiningen project and has no associated `project.clj`.  Opening a lein-exec script with emacs and then jacking into a repl is my preferred way to run drake.clj-frontend.
 
 ## Full Featured Example
 
@@ -143,7 +143,7 @@ Let's say you want to take several raw data sources from the internet and for ea
    "Dir3" "http://url3"})
 ```
 
-Now we need a function that takes an existing workflow and adds new steps to it for a directory => url pair from our data-map.
+Now we need a function that takes an existing workflow and adds new steps to it for each directory => url pair from our data-map.
 
 ```clojure
 (defn download-and-process

@@ -8,6 +8,8 @@
 
 [c4: Clojure protocols for Drake](wiki/c4:-Clojure-protocols-for-Drake)
 
+[clj-frontend: A Clojure Frontend to Drake](wiki/A-Clojure-Frontend-to-Drake)
+
 [Faster startup time with Drip](https://github.com/Factual/drake/wiki/Faster-startup:-Drake-with-Drip)
 
 [HDFS Compatibility](wiki/HDFS-Compatibility)

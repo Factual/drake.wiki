@@ -13,6 +13,15 @@ The **clj-frontend** namespace provides the following functions for creating and
 With the exception of **new-workflow** all these functions accept a workflow as their first argument and return a modified workflow.  This API structure was inspired by [honeysql](https://github.com/jkk/honeysql).  Let's see how this works in practice by translating a trivial drake workflow.
 
 ## Minimal Example
+
+#### Add Drake to your project
+
+Your project.clj dependencies should include the latest Drake library, e.g.:
+
+```clojure
+[factual/drake "0.1.6"]
+```
+
 #### Workflow in Drake
 
 ```

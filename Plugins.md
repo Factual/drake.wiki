@@ -15,6 +15,7 @@ external FileSystem.
 
 If you've created a plugin for Drake, please add it here!
 
+* [drake-hive](https://github.com/mikeivanov/drake-hive) A Hive filesystem plugin for Drake.
 * [drake-echostep](https://github.com/dirtyvagabond/drake-echostep) Illustrative example of a simple Drake plugin
 * [drake-honeyql](https://github.com/dirtyvagabond/drake-honeyql) Supports [HoneyQL](https://github.com/dirtyvagabond/honey-ql) statements to get data from [Factual](http://www.factual.com)
 

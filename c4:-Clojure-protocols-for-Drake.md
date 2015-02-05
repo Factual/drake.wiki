@@ -115,6 +115,22 @@ This also means c4 will allow you to easily translate from any supported file fo
 
 In fact, it's perfectly valid to have a c4 step with no commands, that serves only to translate from one file format to another. That is, any of the above will work as a complete step in Drake.
 
+# How to require runtime dependencies
+
+c4 does not currently support pulling in external libraries not already included in Drake. [Drake's plugin mechanism](https://github.com/Factual/drake/wiki/Plugins) can be used as a workaround for this.
+
+However, c4 does allow you to pull in namespaces and functions that are available at runtime but not already in the c4 namespace. This is done with the `with-ns` macro. 
+
+Here's an example c4 step that uses `with-ns` to pull in `clojure.data/diff` and `clojure.set/union`:
+
+```
+out.json <- in.json [c4row]
+  (with-ns {clojure.data [diff]
+            clojure.set  [union]}
+    {:myunion (union (row "col1") (row "col2"))
+     :mydiff  (diff  (row "col1") (row "col2"))})
+```
+
 # Support for Factual's public API via FactQL
 
 c4 provides out-of-the-box support for querying the [Factual API](http://www.factual.com/data-apis), via [FactQL](https://github.com/dirtyvagabond/factql). For example:

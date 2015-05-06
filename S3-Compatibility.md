@@ -1,4 +1,4 @@
-Drake has basic S3 compatibility as of version 0.1.3.
+Drake has basic S3 compatibility as of version 0.3.10.
 
 AWS credentials should be stored in a properties file under the property names `access_key` and `secret_key`. The name of the file should be identified by using the `--aws-credentials` command line option (or `-s` for short).
 

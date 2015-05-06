@@ -1,10 +1,6 @@
 Drake provides HDFS support by allowing you to specify inputs and outputs like `hdfs://my/big_file.txt`.
 
-As of Drake 0.1.3, Drake prefers that you specify the base path to your Hadoop configuration file in the HADOOP_HOME environment variable, in which case Drake will look for `[HADOOP_HOME]/conf/core-site.xml`. If there is no HADOOP_HOME environment variable, Drake will look for `/etc/hadoop/conf/core-site.xml`. If Drake is not able to find `core-site.xml`, an error will be thrown at runtime. 
-
-Drake's default build includes a standard hadoop-core client library as a dependency. If you are going to use HDFS and your cluster runs a substantially different version of Hadoop, such as a Cloudera release, you may need to modify your Drake build to use the corresponding Hadoop client library jar.
-
-See `project.clj` in the project root for details.
+Drake's default build includes a standard hadoop-core client library as a dependency. Your hadoop cluster is probably running a different version, so you can make use of our [handy drake script](https://github.com/Factual/drake/blob/master/bin/drake). It includes all hadoop classpath together with all config files by using command `hadoop classpath`. So just make sure you have hadoop client installed and `hadoop classpath` could output a valid classpath for your hadoop installation.
 
 If you try running Drake with HDFS and your Drake build does not include a Hadoop client that is compatible with your cluster, you may see something like this:
 

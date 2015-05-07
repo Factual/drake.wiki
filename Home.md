@@ -20,6 +20,9 @@
 
 [Plugins](https://github.com/Factual/drake/wiki/Plugins)
 
+
+[Visualize your workflow](wiki/Visualize-your-workflow)
+
 [Example R protocol use with RHadoop](wiki/Example-R-protocol-use-with-RHadoop)
 
 [Drake on the REPL](wiki/Drake-on-the-REPL)

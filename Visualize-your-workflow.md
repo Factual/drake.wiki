@@ -5,4 +5,4 @@ The graph is saved to a file named `drake.png` in the current directory. Files w
 You can specify `--graph=dot` to output a .dot file instead of outputting a png, or `--graph=show` to display the image on screen.
 
 
-![sample.png](https://cloud.githubusercontent.com/assets/855457/7532962/8c2f1342-f59f-11e4-8c7b-10eddb685389.png)
+![sample.png](https://cloud.githubusercontent.com/assets/855457/7533026/20d35f80-f5a0-11e4-83b3-156a998444e8.png)

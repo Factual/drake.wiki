@@ -130,31 +130,3 @@ out.json <- in.json [c4row]
     {:myunion (union (row "col1") (row "col2"))
      :mydiff  (diff  (row "col1") (row "col2"))})
 ```
-
-# Support for Factual's public API via FactQL
-
-c4 provides out-of-the-box support for querying the [Factual API](http://www.factual.com/data-apis), via [FactQL](https://github.com/dirtyvagabond/factql). For example:
-
-```clojure
-;
-; Adds attributes populated by data found in Factual.
-;
-factual.out.json <- factual.in.json [c4row]
-  (when-let [entity (first (select places
-                          (where (= :factual_id (row "fid")))))]
-      (-> row
-        (assoc "name" (entity :name))
-        (assoc "lat"  (entity :latitude))
-        (assoc "lon"  (entity :longitude))))
-```
-
-## Authentication
-
-FactQL support requires that there be Factual API user credentials in `~/.factual/factual-auth.yaml`. The `factual-auth.yaml` file should look like:
-
-```yaml
----
-key: YOUR_KEY
-secret: YOUR_SECRET
-```
-

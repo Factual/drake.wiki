@@ -1,6 +1,8 @@
 Drake provides HDFS support by allowing you to specify inputs and outputs like `hdfs://my/big_file.txt`.
 
-Drake's default build includes a standard hadoop-core client library as a dependency. Your hadoop cluster is probably running a different version, so you can make use of our [handy drake script](https://github.com/Factual/drake/blob/master/bin/drake). It includes all hadoop classpath together with all config files by using command `hadoop classpath`. So just make sure you have hadoop client installed and `hadoop classpath` could output a valid classpath for your hadoop installation.
+Drake's default build includes a standard hadoop-core client library as a dependency. Your hadoop cluster is probably running a different version, so you can make use of our [handy drake script](https://github.com/Factual/drake/blob/master/bin/drake). It includes all hadoop classpath together with all config files automatically(by using command `hadoop classpath`). Just make sure you have hadoop client installed and `hadoop classpath` can output a valid classpath for your hadoop installation.
+
+If you want to use a different hadoop client version other than the default one installed on your local, you may also export a HADOOP_CLASSPATH and drake will use this classpath instead.
 
 If you try running Drake with HDFS and your Drake build does not include a Hadoop client that is compatible with your cluster, you may see something like this:
 

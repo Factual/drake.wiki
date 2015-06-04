@@ -1,10 +1,14 @@
 Drake provides HDFS support by allowing you to specify inputs and outputs like `hdfs://my/big_file.txt`.
 
-Drake's default build includes a standard hadoop-core client library as a dependency. Your hadoop cluster is probably running a different version, so you can make use of our [handy drake script](https://github.com/Factual/drake/blob/master/bin/drake). It includes all hadoop classpath together with all config files automatically(by using command `hadoop classpath`). Just make sure you have hadoop client installed and `hadoop classpath` can output a valid classpath for your hadoop installation.
+By default [Drake script](https://github.com/Factual/drake/blob/master/bin/drake) automatically detects local hadoop client version. So you should not have any problem. But if you do have problem, you need read the following.
+
+==============================================
+
+Drake's default jar includes a standard hadoop-core client library as a dependency. Your hadoop cluster is probably running a different version, so you can make use of our [handy drake script](https://github.com/Factual/drake/blob/master/bin/drake). It includes all hadoop classpath together with all config files automatically(by using return value from `hadoop classpath`). Just make sure you have hadoop client installed and `hadoop classpath` can output a valid classpath for your hadoop client installation.
 
 If you want to use a different hadoop client version other than the default one installed on your local, you may also export a HADOOP_CLASSPATH variable and drake will use this classpath instead.
 
-If you try running Drake with HDFS and your Drake build does not include a Hadoop client that is compatible with your cluster, you may see something like this:
+If you try running Drake with HDFS and your Drake build does not include a hadoop client that is compatible with your cluster, you may see something like this:
 
 ```
 ERROR java.io.IOException: Call to somehost/10.0.0.30:9000 failed on local exception: java.io.EOFException

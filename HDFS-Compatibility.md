@@ -2,7 +2,7 @@ Drake provides HDFS support by allowing you to specify inputs and outputs like `
 
 Drake's default package includes a standard hadoop-core client library. However, there's a fair chance that your Hadoop cluster requires you to run a different versoin of the Hadoop client. Therefore, in order to make a best attempt at out-of-the-box HDFS support, the `drake` script automatically looks for your local Hadoop client and prefers to use that.
 
-If `drake` is unable to find your local Hadoop client and the client library that ships with Drake is not compatible with your local Hadoop cluster, Drake will not be able to support HDFS for. Any attempts you make to use HDFS in your Drake workflows will result in errors such as this one:
+If `drake` is unable to find your local Hadoop client and the client library that ships with Drake is not compatible with your local Hadoop cluster, Drake will not be able to support HDFS for you. Any attempts you make to use HDFS in your Drake workflows will result in errors such as this one:
 
 ```
 ERROR java.io.IOException: Call to somehost/10.0.0.30:9000 failed on local exception: java.io.EOFException

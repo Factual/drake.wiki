@@ -1,14 +1,8 @@
 Drake provides HDFS support by allowing you to specify inputs and outputs like `hdfs://my/big_file.txt`.
 
-By default [Drake script](https://github.com/Factual/drake/blob/master/bin/drake) automatically detects local hadoop client version. So you should not have any problem. But if you do have problem, you need read the following.
+Drake's default package includes a standard hadoop-core client library. However, there's a fair chance that your Hadoop cluster requires you to run a different versoin of the Hadoop client. Therefore, in order to make a best attempt at out-of-the-box HDFS support, the `drake` script automatically looks for your local Hadoop client and prefers to use that.
 
-==============================================
-
-Drake's default jar includes a standard hadoop-core client library as a dependency. Your hadoop cluster is probably running a different version, so you can make use of our [handy drake script](https://github.com/Factual/drake/blob/master/bin/drake). It includes all hadoop classpath together with all config files automatically(by using return value from `hadoop classpath`). Just make sure you have hadoop client installed and `hadoop classpath` can output a valid classpath for your hadoop client installation.
-
-If you want to use a different hadoop client version other than the default one installed on your local, you may also export a HADOOP_CLASSPATH variable and drake will use this classpath instead.
-
-If you try running Drake with HDFS and your Drake build does not include a hadoop client that is compatible with your cluster, you may see something like this:
+If `drake` is unable to find your local Hadoop client and the client library that ships with Drake is not compatible with your local Hadoop cluster, Drake will not be able to support HDFS for. Any attempts you make to use HDFS in your Drake workflows will result in errors such as this one:
 
 ```
 ERROR java.io.IOException: Call to somehost/10.0.0.30:9000 failed on local exception: java.io.EOFException
@@ -30,3 +24,8 @@ ERROR java.io.IOException: Call to somehost/10.0.0.30:9000 failed on local excep
         at drake.fs$hdfs_filesystem.invoke(fs.clj:144)
         at drake.fs.HDFS.exists_QMARK_(fs.clj:153)
 ```
+
+If you're trying to get your Drake workflows to work with HDFS and you see errors like this you should:
+
+1. Attempt to find out why Drake was not able to locate your local Hadoop client. Fixing this should fix Drake's HDFS support for you.
+2. If (1) does not yield results, you can modify `project.clj` to specify the exact Hadoop client library version you need, rather than the default version. Then you can make your own build of Drake that should be compatible with your Hadoop cluster.

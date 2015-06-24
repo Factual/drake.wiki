@@ -2,6 +2,8 @@ Drake provides HDFS support by allowing you to specify inputs and outputs like `
 
 Drake's default package includes a standard hadoop-core client library. However, there's a fair chance that your Hadoop cluster requires you to run a different versoin of the Hadoop client. Therefore, in order to make a best attempt at out-of-the-box HDFS support, the `drake` script automatically looks for your local Hadoop client and prefers to use that.
 
+Use `drake --hadoop-version` to check which hadoop version drake client found.
+
 If Drake cannot find a local Hadoop client, it will look at your `HADOOP_CLASSPATH` environment variable and use that if found.
 
 If `drake` cannot find your local Hadoop client and your `HADOOP_CLASSPATH` is not set and the client library that ships with Drake is not compatible with your local Hadoop cluster, Drake will not be able to support HDFS for you. Any attempts you make to use HDFS in your Drake workflows will result in errors such as this one:

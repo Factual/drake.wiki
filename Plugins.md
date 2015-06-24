@@ -135,7 +135,7 @@ In the above example, Drake will refer to your custom FileSystem implementation
 when resolving `myfs:/out.txt`.
 
 For an illustrative example of implementing a custom FileSystem, see
-[the mock example in the echostep project](https://github.com/dirtyvagabond/drake-echostep/blob/master/src/drake/fs/mock.clj).
+[the myfs example in the echostep project](https://github.com/dirtyvagabond/drake-echostep/blob/master/src/drake/fs/myfs.clj).
 
 ### Share your plugin
 

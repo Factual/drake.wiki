@@ -1,5 +1,5 @@
 You can build Drake from source, which is the preferred way to run the most
-up-to-date version, or you can [download a prebuilt uberjar](https://github.com/Factual/drake/releases/download/1.0.3/drake.jar), which may not be the most recent version of Drake.
+up-to-date version, or you can [download a prebuilt uberjar](https://github.com/Factual/drake/releases/download/v1.0.3/drake.jar), which may not be the most recent version of Drake.
 
 Following are instructions for building from source. Drake is a Clojure project, so you will need to have [leiningen](https://github.com/technomancy/leiningen).
 

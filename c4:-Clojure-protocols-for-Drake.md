@@ -39,7 +39,7 @@ in.csv.header
 FirstName
 LastName
 ```
-... the `out.csv` and `out.csv` file would look like:
+... the `out.csv` and `out.csv.header` file would look like:
 
 out.csv
 ```
